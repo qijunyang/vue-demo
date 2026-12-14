@@ -1,6 +1,6 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  builder: '@nuxt/vite-builder',
+  // builder: '@nuxt/vite-builder',
   modules: ['@pinia/nuxt'],
   css: ['~/assets/main.css'],
   routeRules: {
