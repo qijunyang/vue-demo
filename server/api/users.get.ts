@@ -1,5 +1,7 @@
+import { createError, defineEventHandler, getQuery } from 'h3'
+
 export default defineEventHandler((event) => {
-  const query = getQuery(event)
+  const { search } = getQuery(event)
 
   const users = [
     { id: 1, name: 'John' },
@@ -7,9 +9,14 @@ export default defineEventHandler((event) => {
     { id: 3, name: 'David' }
   ]
 
-  const search = query.search as string
+  if (search === undefined || search === '') return users
+  if (typeof search !== 'string') {
+    throw createError({ statusCode: 400, statusMessage: 'Expected a single search string' })
+  }
+
+  const term = search.toLowerCase()
 
   return users.filter(user =>
-    user.name.toLowerCase().includes(search.toLowerCase())
+    user.name.toLowerCase().includes(term)
   )
 })
